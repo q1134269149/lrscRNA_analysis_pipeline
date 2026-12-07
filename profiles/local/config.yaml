@@ -1,0 +1,6 @@
+cores: 16
+resources: {mem_mb: 64000}
+software-deployment-method: conda
+rerun-incomplete: true
+printshellcmds: true
+latency-wait: 60

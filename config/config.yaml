@@ -1,0 +1,90 @@
+# 路径相对于项目根目录；Linux/WSL2运行，避免空格。资源为每job上限。
+samples: config/samples.tsv # 每行一个Nanopore长读长FASTQ样本
+results: results # 结果目录
+seed: 2022 # 比对随机种子
+reference:
+  genome: data/reference/genome.fa # 未压缩FASTA，与GTF同一assembly
+  gtf: data/reference/genes.gtf # 未压缩GTF，必须有gene_id/transcript_id
+  whitelist: data/reference/3M-february-2018.txt # 与10x试剂盒匹配的完整barcode白名单
+blaze:
+  kit: 3v3 # 10x试剂盒版本
+  expect_cells: 7500 # 预期细胞数，samples.tsv的expect_cells列可覆盖
+alignment:
+  genome_k: 14 # 新建索引kmer长度，避免原mmi参数不匹配
+  genome_w: 5 # minimizer窗口
+  junction_bonus: 1 # 注释剪接位点奖励
+  splice_flank: false # 与原--splice-flank=no一致
+  transcript_preset: map-ont # 转录本模式
+  secondary: false # 原lrscRNA_flair.sh为--secondary=no；复现时保持false
+  max_secondary: 20 # minimap2 -N，候选上限
+  secondary_ratio: 0.8 # minimap2 -p，候选最低分数比例
+  exclude_flags: {reference: 0, assembled: 2324, flair_all: 2324} # 恢复原重比对-F2324；包含reverse位16，复现时不自动修正
+  sort_mem: 1G # samtools sort每线程内存，不是总内存
+flair:
+  support: 3 # 每isoform最低支持reads
+  stringent: true # 首尾外显子覆盖要求
+  check_splice: false # 更严格剪接邻域覆盖
+  predict_cds: true # FLAIR CDS预测
+  splice_window: 15 # 剪接校正窗口bp
+  end_window: 100 # TSS/TES窗口bp
+  max_ends: 2 # 每剪接链最大末端组合
+  filter: default # default/nosubset/comprehensive/ginormous
+  redundancy: none # none/longest/best_only
+  parallel_mode: auto:1GB # bychrom/byregion/auto:xGB
+  combine:
+    end_window: 200 # 跨样本末端合并窗口bp
+    min_percent_usage: 10 # isoform占基因reads比例百分数
+    filter: usageandlongest # usageandlongest/usageonly/none/数字字符串
+    include_single_exon: false # 原combine默认不保留单外显子
+sqanti:
+  report: pdf # pdf/html/both/skip
+  saturation: true # 饱和曲线
+  isoform_hits: true # FSM/ISM命中详情
+  include_orf: true # 6.0.2必须显式启用ORF预测
+  canonical_sites: ATAC,GCAG,GTAG # canonical剪接位点
+  adenine_window: 20 # TTS下游A含量窗口bp
+  min_reference_length: 0 # 参考转录本最低长度
+  rules_json: null # 自定义rules JSON，null使用固定版本内置规则
+  filter_mono_exonic: false # 过滤单外显子
+  skip_filter_report: false # 跳过过滤报告
+  coverage: null # 可选单个STAR SJ.out.tab；矩阵不能提供junction支持
+  cage_peak: null # 可选CAGE BED
+  polya_peak: null # 可选polyA BED
+  polya_motifs: null # 可选polyA motif列表
+quantification:
+  engine: legacy # 默认直接运行未修改的quant_tr.py；optimized仅限显式选择的新分析
+  quantify_unfiltered: true # 额外生成flair_all：combine后、SQANTI过滤前全集
+  legacy:
+    script: quant_tr.py # 用户原脚本，禁止在adapter中重写/替换算法
+    source_sha256: 4661a875dba32a74109822cd155601b8b3c0dee469390265907f9196c06f7dae # 原文件校验，不符则停止
+    min_sup_reads: 5 # 原CLI默认5，原判断是支持alignment数量>5（不是>=5）
+    min_tr_coverage: 0.4 # 原CLI默认；仅在原分支位置检查，不前移
+    min_read_coverage: 0.4 # 原CLI默认；单命中MAPQ>0分支仍按原逻辑绕过此检查
+    hardcoded: # 以下是只读核对值；实际仍执行原脚本中的常量，修改这些值会报错
+      min_frac_for_support: 0.9 # 严格>0.9；不能改成>=0.9
+      min_cov_for_ambiguous: 0.8 # 原等AS且等read-coverage分支严格>0.8
+      umi_editdistance_exclusive: 2 # 原editdistance.eval(...)<2，Levenshtein，无丰度限制
+      has_umi: true # 原wrt_tr_to_csv默认has_UMI=True
+  optimized: # engine=optimized才生效；不用于复现原论文，默认流程不读取这些参数
+    min_support_reads: 6 # 此算法为>=6，与legacy的支持定义也不同
+    support_transcript_coverage: 0.9 # 此算法为>=0.9
+    min_transcript_coverage: 0.4 # 统一前置覆盖过滤
+    min_read_coverage: 0.4 # 统一前置覆盖过滤
+    min_mapq: 0 # 候选MAPQ下限
+    ambiguous_policy: discard # discard/best，与原分支不同
+    umi_method: directional # exact/directional/none，与原Levenshtein合并不同
+    umi_edit_distance: 1 # Hamming距离
+    barcode_source: auto # auto/tags/name，与原固定读名解析不同
+    barcode_tag: CB # 标签名
+    umi_tag: UB # 标签名
+sashimi:
+  config: config/sashimi.yaml # 可选覆盖/剪接图配置；不依赖R，按样本或外部细胞注释分组
+resources:
+  reference: {threads: 4, mem_mb: 16000} # 参考索引
+  blaze: {threads: 8, mem_mb: 16000} # 每样本barcode提取
+  align: {threads: 8, mem_mb: 24000} # 每个比对任务
+  flair: {threads: 8, mem_mb: 32000} # 单样本组装
+  combine: {threads: 1, mem_mb: 32000} # 合并组装
+  sqanti: {threads: 8, mem_mb: 32000} # SQANTI注释过滤
+  quant: {threads: 4, mem_mb: 16000} # 计数，临时排序需磁盘
+  sashimi: {threads: 2, mem_mb: 8000} # 每幅sashimi图；可按plot并行

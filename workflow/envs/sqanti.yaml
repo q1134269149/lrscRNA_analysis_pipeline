@@ -1,0 +1,3 @@
+# Explicit migration from original stated 5.5.2 to packaged 6.0.2.
+channels: [conda-forge, bioconda, nodefaults]
+dependencies: [sqanti3=6.0.2]

@@ -1,0 +1,3 @@
+channels: [conda-forge, bioconda, nodefaults]
+# 原quant_tr.py启动时需要numpy、editdistance；不替换其UMI算法。
+dependencies: [python=3.12, pysam=0.23.3, numpy=2.2, editdistance=0.8.1]

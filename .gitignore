@@ -1,0 +1,8 @@
+results/
+.snakemake/
+.test-venv/
+__pycache__/
+.pytest_cache/
+tests/work/
+data/
+*.pyc

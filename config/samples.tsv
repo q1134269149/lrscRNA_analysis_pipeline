@@ -1,0 +1,13 @@
+sample	fastq
+CHOL1N	data/fastq/CHOL1N.pass.fq.gz
+CHOL1T	data/fastq/CHOL1T.pass.fq.gz
+CHOL2N	data/fastq/CHOL2N.pass.fq.gz
+CHOL2T	data/fastq/CHOL2T.pass.fq.gz
+CHOL3N	data/fastq/CHOL3N.pass.fq.gz
+CHOL3T	data/fastq/CHOL3T.pass.fq.gz
+HCC1N	data/fastq/HCC1N.pass.fq.gz
+HCC1T	data/fastq/HCC1T.pass.fq.gz
+HCC2N	data/fastq/HCC2N.pass.fq.gz
+HCC2T	data/fastq/HCC2T.pass.fq.gz
+HCC3N	data/fastq/HCC3N.pass.fq.gz
+HCC3T	data/fastq/HCC3T.pass.fq.gz

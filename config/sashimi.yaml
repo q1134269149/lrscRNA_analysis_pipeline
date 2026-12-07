@@ -1,0 +1,37 @@
+# 覆盖与剪接图；在plots中配置后 enabled:true。默认保持replicate分轨。
+enabled: false # true时运行plots中配置的每幅图；默认上游矩阵流程不强制绘图
+cells_tsv: null # 可选外部细胞注释TSV，仅cell_types分组需要；列sample,barcode,celltype
+formats: [pdf, svg, png] # 矢量SVG/PDF；PNG用于预览
+dpi: 300 # PNG分辨率
+width: 12 # 英寸
+track_height: 2 # 每组coverage轨道高度
+model_height: 0.35 # 每条转录本模型高度
+font_size: 9 # pt
+intron_scale: 10 # intron显示长度压缩倍数，不影响计数
+padding: 50 # 基因组左右bp
+max_span: 5000000 # 最大窗口bp，避免意外读取超大区域
+max_transcripts: 30 # 最多展示模型数，超限停止要求收窄目标
+min_mapq: 0 # 基因组和转录本最低MAPQ
+min_intron_length: 20 # 最短CIGAR N长度；D绝不作为intron
+min_junction_reads: 3 # 绘制弧线最低reads
+min_junction_ratio: 0.01 # 每轨junction count / 最大junction count
+tolerance: 10 # 注释剪接端点吸附容差bp，选择最近端点，确定性排序
+show_novel_junctions: true # false仅保留剪接链与模型兼容reads，可能引入偏倚
+coverage_mode: sum # sum/mean；mean按组样本数平均，非library size normalization
+shared_y: true # 组间共用coverage上限
+arc_width: 1 # 弧线基础线宽
+min_transcript_coverage: 0.4 # isoform模式转录本BAM read覆盖阈值
+min_read_coverage: 0.4 # isoform模式read覆盖阈值
+plots: {} # 取消下面注释并替换真实目标；样本ID必须在samples.tsv中
+#  hcc_example:
+#    mode: gene # gene 或 transcript；transcript可用逗号分隔多个ID
+#    target: ENSG00000141543 # 必须存在于过滤后GTF，不能把gene symbol当gene_id
+#    groups:
+#      - {label: HCC1_Normal, samples: [HCC1N], color: "#0072B2"}
+#      - {label: HCC1_Tumor, samples: [HCC1T], color: "#D55E00"}
+#  epithelial_isoform: # 启用cell_types时，先设置cells_tsv，不能依赖本流程中的R步骤
+#    mode: transcript
+#    target: REPLACE_WITH_EXACT_FLAIR_ID
+#    groups:
+#      - {label: Normal, samples: [HCC1N, HCC2N, HCC3N], color: "#0072B2", cell_types: [Epithelial cells]}
+#      - {label: Tumor, samples: [HCC1T, HCC2T, HCC3T], color: "#D55E00", cell_types: [Epithelial cells]}
