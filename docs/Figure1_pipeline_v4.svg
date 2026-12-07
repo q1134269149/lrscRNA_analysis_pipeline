@@ -1,136 +1,275 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1350" viewBox="0 0 1600 1350" role="img" aria-labelledby="title desc">
-<title id="title">Nanopore single-cell long-read RNA-seq upstream workflow</title>
-<desc id="desc">Nanopore reads are barcoded, genome aligned, assembled with FLAIR, evaluated with SQANTI3 and quantified against reference and assembled transcript catalogues.</desc>
-<defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#5C6F7D"/></marker></defs>
-<rect width="1600" height="1350" fill="#FFFFFF"/>
-<style>
-text{font-family:Arial,Helvetica,sans-serif;fill:#183047}
-.title{font-size:40px;font-weight:700} .subtitle{font-size:21px;fill:#5C6F7D}
-.section{font-size:22px;font-weight:700;letter-spacing:2px;fill:#5C6F7D}
-.box-title{font-size:25px;font-weight:700} .box-detail{font-size:19px;fill:#5C6F7D}
-.row-title{font-size:22px;font-weight:700} .small{font-size:18px;fill:#5C6F7D}
-.foot{font-size:18px;fill:#5C6F7D}
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.4.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1542.6 1291.4" style="enable-background:new 0 0 1542.6 1291.4;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#183047;}
+	.st1{font-family:'Arial-BoldMT';}
+	.st2{font-size:40px;}
+	.st3{fill:#5C6F7D;}
+	.st4{font-family:'ArialMT';}
+	.st5{font-size:21px;}
+	.st6{font-size:22px;}
+	.st7{letter-spacing:1;}
+	.st8{fill:#F2F8FB;stroke:#CDD8DF;stroke-width:2;}
+	.st9{fill:#1A6B87;}
+	.st10{font-size:25px;}
+	.st11{font-size:19px;}
+	.st12{fill:#F1FAF7;stroke:#CDD8DF;stroke-width:2;}
+	.st13{fill:#128778;}
+	.st14{fill:#F7F4FA;stroke:#CDD8DF;stroke-width:2;}
+	.st15{fill:#71549B;}
+	.st16{fill:#FEF8EF;stroke:#CDD8DF;stroke-width:2;}
+	.st17{fill:#BC7931;}
+	.st18{fill:#FFFFFF;stroke:#CDD8DF;stroke-width:2;}
+	.st19{fill:none;}
+	.st20{fill:#EEF5F7;stroke:#C9D9E0;stroke-width:2;}
+	.st21{font-size:18px;}
+	.st22{fill:#5C6F7D;stroke:#5C6F7D;stroke-width:3;stroke-miterlimit:10;}
+	.st23{fill:#1A6B87;stroke:#1A6B87;stroke-width:3;stroke-miterlimit:10;}
 </style>
-<text x="60" y="68" text-anchor="start" class="title">Long-read single-cell RNA-seq</text>
-<text x="60" y="104" text-anchor="start" class="subtitle">Upstream processing from Nanopore reads to transcript-by-cell count matrices</text>
-<text x="60" y="160" text-anchor="start" class="section">INPUTS</text>
-<rect x="60" y="183" width="335" height="105" rx="17" fill="#F2F8FB" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="60" y="183" width="8" height="105" rx="4" fill="#1A6B87" stroke="#1A6B87" stroke-width="0"/>
-<text x="84" y="226" text-anchor="start" class="box-title">Nanopore FASTQ</text>
-<text x="84" y="259" text-anchor="start" class="box-detail">One or more samples</text>
-<rect x="415" y="183" width="335" height="105" rx="17" fill="#F1FAF7" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="415" y="183" width="8" height="105" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="439" y="226" text-anchor="start" class="box-title">10x whitelist</text>
-<text x="439" y="259" text-anchor="start" class="box-detail">Barcode reference</text>
-<rect x="770" y="183" width="335" height="105" rx="17" fill="#F7F4FA" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="770" y="183" width="8" height="105" rx="4" fill="#71549B" stroke="#71549B" stroke-width="0"/>
-<text x="794" y="226" text-anchor="start" class="box-title">Genome + GTF</text>
-<text x="794" y="259" text-anchor="start" class="box-detail">Matched assembly</text>
-<rect x="1125" y="183" width="415" height="105" rx="17" fill="#FEF8EF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="1125" y="183" width="8" height="105" rx="4" fill="#BC7931" stroke="#BC7931" stroke-width="0"/>
-<text x="1149" y="226" text-anchor="start" class="box-title">SQANTI evidence</text>
-<text x="1149" y="259" text-anchor="start" class="box-detail">Optional CAGE / poly(A) / SJ</text>
-<text x="60" y="346" text-anchor="start" class="section">READ PROCESSING AND TRANSCRIPT DISCOVERY</text>
-<rect x="60" y="375" width="240" height="115" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="60" y="375" width="8" height="115" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="84" y="418" text-anchor="start" class="box-title">Blaze</text>
-<text x="84" y="451" text-anchor="start" class="box-detail">Barcode matching</text>
-<rect x="370" y="375" width="240" height="115" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="370" y="375" width="8" height="115" rx="4" fill="#1A6B87" stroke="#1A6B87" stroke-width="0"/>
-<text x="394" y="418" text-anchor="start" class="box-title">minimap2</text>
-<text x="394" y="451" text-anchor="start" class="box-detail">Genome alignment</text>
-<rect x="680" y="375" width="240" height="115" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="680" y="375" width="8" height="115" rx="4" fill="#71549B" stroke="#71549B" stroke-width="0"/>
-<text x="704" y="418" text-anchor="start" class="box-title">FLAIR</text>
-<text x="704" y="451" text-anchor="start" class="box-detail">Per-sample assembly</text>
-<rect x="990" y="375" width="240" height="115" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="990" y="375" width="8" height="115" rx="4" fill="#71549B" stroke="#71549B" stroke-width="0"/>
-<text x="1014" y="418" text-anchor="start" class="box-title">FLAIR combine</text>
-<text x="1014" y="451" text-anchor="start" class="box-detail">Merged isoforms</text>
-<rect x="1300" y="375" width="240" height="115" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="1300" y="375" width="8" height="115" rx="4" fill="#BC7931" stroke="#BC7931" stroke-width="0"/>
-<text x="1324" y="418" text-anchor="start" class="box-title">SQANTI3</text>
-<text x="1324" y="451" text-anchor="start" class="box-detail">QC + filtering</text>
-<path d="M 306 433 L 354 433" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 616 433 L 664 433" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 926 433 L 974 433" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 1236 433 L 1284 433" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 227 288 L 227 373" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 1330 288 L 1330 373" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="60" y="539" width="1480" height="85" rx="14" fill="#EEF5F7" stroke="#C9D9E0" stroke-width="2"/>
-<text x="85" y="574" text-anchor="start" class="section">CATALOGUE-SPECIFIC QUANTIFICATION</text>
-<text x="85" y="605" text-anchor="start" class="small">Barcoded reads are aligned separately to each transcript catalogue, then counted per cell.</text>
-<text x="60" y="675" text-anchor="start" class="section">TRANSCRIPT CATALOGUE</text>
-<text x="455" y="675" text-anchor="start" class="section">TRANSCRIPT ALIGNMENT</text>
-<text x="850" y="675" text-anchor="start" class="section">COUNTING</text>
-<text x="1245" y="675" text-anchor="start" class="section">OUTPUT</text>
-<rect x="60" y="701" width="300" height="108" rx="17" fill="#F2F8FB" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="60" y="701" width="8" height="108" rx="4" fill="#1A6B87" stroke="#1A6B87" stroke-width="0"/>
-<text x="84" y="744" text-anchor="start" class="box-title">Reference annotation</text>
-<text x="84" y="777" text-anchor="start" class="box-detail">Annotated transcripts</text>
-<rect x="455" y="701" width="300" height="108" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="455" y="701" width="8" height="108" rx="4" fill="#1A6B87" stroke="#1A6B87" stroke-width="0"/>
-<text x="479" y="744" text-anchor="start" class="box-title">minimap2 + samtools</text>
-<text x="479" y="777" text-anchor="start" class="box-detail">Transcriptome BAM</text>
-<rect x="850" y="701" width="300" height="108" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="850" y="701" width="8" height="108" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="874" y="744" text-anchor="start" class="box-title">quant_tr.py</text>
-<text x="874" y="777" text-anchor="start" class="box-detail">Original algorithm by default</text>
-<rect x="1245" y="701" width="295" height="108" rx="17" fill="#F1FAF7" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="1245" y="701" width="8" height="108" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="1269" y="744" text-anchor="start" class="box-title">Count matrix</text>
-<text x="1269" y="777" text-anchor="start" class="box-detail">reference / sample</text>
-<path d="M 366 755 L 447 755" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 761 755 L 842 755" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 1156 755 L 1237 755" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="60" y="837" width="300" height="108" rx="17" fill="#F7F4FA" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="60" y="837" width="8" height="108" rx="4" fill="#71549B" stroke="#71549B" stroke-width="0"/>
-<text x="84" y="880" text-anchor="start" class="box-title">SQANTI-filtered FLAIR</text>
-<text x="84" y="913" text-anchor="start" class="box-detail">Assembled isoforms</text>
-<rect x="455" y="837" width="300" height="108" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="455" y="837" width="8" height="108" rx="4" fill="#1A6B87" stroke="#1A6B87" stroke-width="0"/>
-<text x="479" y="880" text-anchor="start" class="box-title">minimap2 + samtools</text>
-<text x="479" y="913" text-anchor="start" class="box-detail">Transcriptome BAM</text>
-<rect x="850" y="837" width="300" height="108" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="850" y="837" width="8" height="108" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="874" y="880" text-anchor="start" class="box-title">quant_tr.py</text>
-<text x="874" y="913" text-anchor="start" class="box-detail">Original algorithm by default</text>
-<rect x="1245" y="837" width="295" height="108" rx="17" fill="#F1FAF7" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="1245" y="837" width="8" height="108" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="1269" y="880" text-anchor="start" class="box-title">Count matrix</text>
-<text x="1269" y="913" text-anchor="start" class="box-detail">assembled / sample</text>
-<path d="M 366 891 L 447 891" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 761 891 L 842 891" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 1156 891 L 1237 891" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="60" y="973" width="300" height="108" rx="17" fill="#FEF8EF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="60" y="973" width="8" height="108" rx="4" fill="#BC7931" stroke="#BC7931" stroke-width="0"/>
-<text x="84" y="1016" text-anchor="start" class="box-title">Merged FLAIR (optional)</text>
-<text x="84" y="1049" text-anchor="start" class="box-detail">Unfiltered isoforms</text>
-<rect x="455" y="973" width="300" height="108" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="455" y="973" width="8" height="108" rx="4" fill="#1A6B87" stroke="#1A6B87" stroke-width="0"/>
-<text x="479" y="1016" text-anchor="start" class="box-title">minimap2 + samtools</text>
-<text x="479" y="1049" text-anchor="start" class="box-detail">Transcriptome BAM</text>
-<rect x="850" y="973" width="300" height="108" rx="17" fill="#FFFFFF" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="850" y="973" width="8" height="108" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="874" y="1016" text-anchor="start" class="box-title">quant_tr.py</text>
-<text x="874" y="1049" text-anchor="start" class="box-detail">Original algorithm by default</text>
-<rect x="1245" y="973" width="295" height="108" rx="17" fill="#F1FAF7" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="1245" y="973" width="8" height="108" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="1269" y="1016" text-anchor="start" class="box-title">Count matrix</text>
-<text x="1269" y="1049" text-anchor="start" class="box-detail">flair_all / sample</text>
-<path d="M 366 1027 L 447 1027" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 761 1027 L 842 1027" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 1156 1027 L 1237 1027" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<text x="60" y="1144" text-anchor="start" class="section">OPTIONAL VISUALIZATION — INDEPENDENT OF R</text>
-<rect x="60" y="1165" width="660" height="110" rx="17" fill="#F7F4FA" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="60" y="1165" width="8" height="110" rx="4" fill="#71549B" stroke="#71549B" stroke-width="0"/>
-<text x="84" y="1208" text-anchor="start" class="box-title">Upstream BAM + filtered GTF</text>
-<text x="84" y="1241" text-anchor="start" class="box-detail">Genome reads; transcript BAM for transcript mode</text>
-<path d="M 733 1220 L 836 1220" fill="none" stroke="#5C6F7D" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="850" y="1165" width="690" height="110" rx="17" fill="#F1FAF7" stroke="#CDD8DF" stroke-width="2"/>
-<rect x="850" y="1165" width="8" height="110" rx="4" fill="#128778" stroke="#128778" stroke-width="0"/>
-<text x="874" y="1208" text-anchor="start" class="box-title">Sashimi coverage + splice junctions</text>
-<text x="874" y="1241" text-anchor="start" class="box-detail">Sample groups; SVG / PDF / PNG</text>
-<path d="M 60 1310 L 1540 1310" fill="none" stroke="#D4DEE4" stroke-width="2" stroke-linecap="round"/>
-<text x="60" y="1337" text-anchor="start" class="foot">Default counting uses checksum-verified quant_tr.py; sashimi displays reads, not UMI counts.</text>
+<desc  id="desc">
+	Nanopore reads are barcoded, genome aligned, assembled with FLAIR, evaluated with SQANTI3 and quantified against reference and assembled transcript catalogues.
+	</desc>
+<text transform="matrix(1 0 0 1 31.4043 49.6207)" class="st0 st1 st2">Long-read single-cell RNA-seq</text>
+<text transform="matrix(1 0 0 1 31.4043 85.6208)" class="st3 st4 st5">Upstream processing from Nanopore reads to transcript-by-cell count matrices</text>
+<text transform="matrix(1 0 0 1 31.4043 141.6208)" class="st3 st1 st6 st7">INPUTS, READ PROCESSING AND TRANSCRIPT DISCOVERY</text>
+<path class="st8" d="M48.4,164.6h301c9.4,0,17,7.6,17,17v71c0,9.4-7.6,17-17,17h-301c-9.4,0-17-7.6-17-17v-71
+	C31.4,172.2,39,164.6,48.4,164.6z"/>
+<path class="st9" d="M35.4,164.6L35.4,164.6c2.2,0,4,1.8,4,4v97c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-97
+	C31.4,166.4,33.2,164.6,35.4,164.6z"/>
+<text transform="matrix(1 0 0 1 55.4043 207.6208)" class="st0 st1 st10">Nanopore FASTQ</text>
+<text transform="matrix(1 0 0 1 55.4043 240.6208)" class="st3 st4 st11">One or more samples</text>
+<path class="st12" d="M403.4,164.6h301c9.4,0,17,7.6,17,17v71c0,9.4-7.6,17-17,17h-301c-9.4,0-17-7.6-17-17v-71
+	C386.4,172.2,394,164.6,403.4,164.6z"/>
+<path class="st13" d="M390.4,164.6L390.4,164.6c2.2,0,4,1.8,4,4v97c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-97
+	C386.4,166.4,388.2,164.6,390.4,164.6z"/>
+<text transform="matrix(1 0 0 1 410.4043 207.6208)" class="st0 st1 st10">10x whitelist</text>
+<text transform="matrix(1 0 0 1 410.4043 240.6208)" class="st3 st4 st11">Barcode reference</text>
+<path class="st14" d="M758.4,164.6h301c9.4,0,17,7.6,17,17v71c0,9.4-7.6,17-17,17h-301c-9.4,0-17-7.6-17-17v-71
+	C741.4,172.2,749,164.6,758.4,164.6z"/>
+<path class="st15" d="M745.4,164.6L745.4,164.6c2.2,0,4,1.8,4,4v97c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-97
+	C741.4,166.4,743.2,164.6,745.4,164.6z"/>
+<text transform="matrix(1 0 0 1 765.4042 207.6208)" class="st0 st1 st10">Genome + GTF</text>
+<text transform="matrix(1 0 0 1 765.4042 240.6208)" class="st3 st4 st11">Matched assembly</text>
+<path class="st16" d="M1113.4,164.6h381c9.4,0,17,7.6,17,17v71c0,9.4-7.6,17-17,17h-381c-9.4,0-17-7.6-17-17v-71
+	C1096.4,172.2,1104,164.6,1113.4,164.6z"/>
+<path class="st17" d="M1100.4,164.6L1100.4,164.6c2.2,0,4,1.8,4,4v97c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-97
+	C1096.4,166.4,1098.2,164.6,1100.4,164.6z"/>
+<text transform="matrix(1 0 0 1 1120.4043 207.6208)" class="st0 st1 st10">SQANTI evidence</text>
+<text transform="matrix(1 0 0 1 1120.4043 240.6208)" class="st3 st4 st11">Optional CAGE / poly(A) / SJ</text>
+<path class="st18" d="M48.4,356.6h206c9.4,0,17,7.6,17,17v81c0,9.4-7.6,17-17,17h-206c-9.4,0-17-7.6-17-17v-81
+	C31.4,364.2,39,356.6,48.4,356.6z"/>
+<path class="st13" d="M35.4,356.6L35.4,356.6c2.2,0,4,1.8,4,4v107c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-107
+	C31.4,358.4,33.2,356.6,35.4,356.6z"/>
+<text transform="matrix(1 0 0 1 55.4043 399.6208)" class="st0 st1 st10">Blaze</text>
+<text transform="matrix(1 0 0 1 55.4043 432.6208)" class="st3 st4 st11">Barcode matching</text>
+<path class="st18" d="M358.4,356.6h206c9.4,0,17,7.6,17,17v81c0,9.4-7.6,17-17,17h-206c-9.4,0-17-7.6-17-17v-81
+	C341.4,364.2,349,356.6,358.4,356.6z"/>
+<path class="st9" d="M345.4,356.6L345.4,356.6c2.2,0,4,1.8,4,4v107c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-107
+	C341.4,358.4,343.2,356.6,345.4,356.6z"/>
+<text transform="matrix(1 0 0 1 365.4043 399.6208)" class="st0 st1 st10">minimap2</text>
+<text transform="matrix(1 0 0 1 365.4043 432.6208)" class="st3 st4 st11">Genome alignment</text>
+<path class="st18" d="M668.4,356.6h206c9.4,0,17,7.6,17,17v81c0,9.4-7.6,17-17,17h-206c-9.4,0-17-7.6-17-17v-81
+	C651.4,364.2,659,356.6,668.4,356.6z"/>
+<path class="st15" d="M655.4,356.6L655.4,356.6c2.2,0,4,1.8,4,4v107c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-107
+	C651.4,358.4,653.2,356.6,655.4,356.6z"/>
+<text transform="matrix(1 0 0 1 675.4042 399.6208)" class="st0 st1 st10">FLAIR</text>
+<text transform="matrix(1 0 0 1 675.4042 432.6208)" class="st3 st4 st11">Per-sample assembly</text>
+<path class="st18" d="M978.4,356.6h206c9.4,0,17,7.6,17,17v81c0,9.4-7.6,17-17,17h-206c-9.4,0-17-7.6-17-17v-81
+	C961.4,364.2,969,356.6,978.4,356.6z"/>
+<path class="st15" d="M965.4,356.6L965.4,356.6c2.2,0,4,1.8,4,4v107c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-107
+	C961.4,358.4,963.2,356.6,965.4,356.6z"/>
+<text transform="matrix(1 0 0 1 985.4042 399.6208)" class="st0 st1 st10">FLAIR combine</text>
+<text transform="matrix(1 0 0 1 985.4042 432.6208)" class="st3 st4 st11">Merged isoforms</text>
+<path class="st18" d="M1288.4,356.6h206c9.4,0,17,7.6,17,17v81c0,9.4-7.6,17-17,17h-206c-9.4,0-17-7.6-17-17v-81
+	C1271.4,364.2,1279,356.6,1288.4,356.6z"/>
+<path class="st17" d="M1275.4,356.6L1275.4,356.6c2.2,0,4,1.8,4,4v107c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-107
+	C1271.4,358.4,1273.2,356.6,1275.4,356.6z"/>
+<text transform="matrix(1 0 0 1 1295.4043 399.6208)" class="st0 st1 st10">SQANTI3</text>
+<text transform="matrix(1 0 0 1 1295.4043 432.6208)" class="st3 st4 st11">QC + filtering</text>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M325.4,414.6"/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M635.4,414.6"/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M945.4,414.6"/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M1255.4,414.6"/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M198.4,354.6"/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M1301.4,354.6"/>
+<path class="st20" d="M45.4,515.6h1452c7.7,0,14,6.3,14,14v57c0,7.7-6.3,14-14,14H45.4c-7.7,0-14-6.3-14-14v-57
+	C31.4,521.9,37.7,515.6,45.4,515.6z"/>
+<text transform="matrix(1 0 0 1 56.4043 555.6208)" class="st3 st1 st6 st7">CATALOGUE-SPECIFIC QUANTIFICATION</text>
+<text transform="matrix(1 0 0 1 56.4043 586.6208)" class="st3 st4 st21">Barcoded reads are aligned separately to each transcript catalogue, then counted per cell.</text>
+<text transform="matrix(1 0 0 1 31.4043 656.6208)" class="st3 st1 st6 st7">TRANSCRIPT CATALOGUE</text>
+<text transform="matrix(1 0 0 1 426.4043 656.6208)" class="st3 st1 st6 st7">TRANSCRIPT ALIGNMENT</text>
+<text transform="matrix(1 0 0 1 821.4042 656.6208)" class="st3 st1 st6 st7">COUNTING</text>
+<text transform="matrix(1 0 0 1 1216.4043 656.6208)" class="st3 st1 st6 st7">OUTPUT</text>
+<path class="st8" d="M48.4,682.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C31.4,690.2,39,682.6,48.4,682.6z"/>
+<path class="st9" d="M35.4,682.6L35.4,682.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C31.4,684.4,33.2,682.6,35.4,682.6z"/>
+<text transform="matrix(1 0 0 1 55.4043 725.6208)" class="st0 st1 st10">Reference annotation</text>
+<text transform="matrix(1 0 0 1 55.4043 758.6208)" class="st3 st4 st11">Annotated transcripts</text>
+<path class="st18" d="M443.4,682.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C426.4,690.2,434,682.6,443.4,682.6z"/>
+<path class="st9" d="M430.4,682.6L430.4,682.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C426.4,684.4,428.2,682.6,430.4,682.6z"/>
+<text transform="matrix(1 0 0 1 450.4043 725.6208)" class="st0 st1 st10">minimap2 + samtools</text>
+<text transform="matrix(1 0 0 1 450.4043 758.6208)" class="st3 st4 st11">Transcriptome BAM</text>
+<path class="st18" d="M838.4,682.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C821.4,690.2,829,682.6,838.4,682.6z"/>
+<path class="st13" d="M825.4,682.6L825.4,682.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C821.4,684.4,823.2,682.6,825.4,682.6z"/>
+<text transform="matrix(1 0 0 1 845.4042 725.6208)" class="st0 st1 st10">quant_tr.py</text>
+<text transform="matrix(1 0 0 1 845.4042 758.6208)" class="st3 st4 st11">Pyhton script</text>
+<path class="st12" d="M1233.4,682.6h261c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-261c-9.4,0-17-7.6-17-17v-74
+	C1216.4,690.2,1224,682.6,1233.4,682.6z"/>
+<path class="st13" d="M1220.4,682.6L1220.4,682.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C1216.4,684.4,1218.2,682.6,1220.4,682.6z"/>
+<text transform="matrix(1 0 0 1 1240.4043 725.6208)" class="st0 st1 st10">Count matrix</text>
+<text transform="matrix(1 0 0 1 1240.4043 758.6208)" class="st3 st4 st11">reference / sample</text>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M418.4,736.6"/>
+<path class="st19" d=""/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M1208.4,736.6"/>
+<path class="st14" d="M48.4,818.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C31.4,826.2,39,818.6,48.4,818.6z"/>
+<path class="st15" d="M35.4,818.6L35.4,818.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C31.4,820.4,33.2,818.6,35.4,818.6z"/>
+<text transform="matrix(1 0 0 1 55.4043 861.6208)" class="st0 st1 st10">SQANTI-filtered FLAIR</text>
+<text transform="matrix(1 0 0 1 55.4043 894.6208)" class="st3 st4 st11">Assembled isoforms</text>
+<path class="st18" d="M443.4,818.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C426.4,826.2,434,818.6,443.4,818.6z"/>
+<path class="st9" d="M430.4,818.6L430.4,818.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C426.4,820.4,428.2,818.6,430.4,818.6z"/>
+<text transform="matrix(1 0 0 1 450.4043 861.6208)" class="st0 st1 st10">minimap2 + samtools</text>
+<text transform="matrix(1 0 0 1 450.4043 894.6208)" class="st3 st4 st11">Transcriptome BAM</text>
+<path class="st18" d="M838.4,818.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C821.4,826.2,829,818.6,838.4,818.6z"/>
+<path class="st13" d="M825.4,818.6L825.4,818.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C821.4,820.4,823.2,818.6,825.4,818.6z"/>
+<text transform="matrix(1 0 0 1 845.4042 861.6208)" class="st0 st1 st10">quant_tr.py</text>
+<text transform="matrix(1 0 0 1 845.4042 894.6208)" class="st3 st4 st11">Pyhton script</text>
+<path class="st12" d="M1233.4,818.6h261c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-261c-9.4,0-17-7.6-17-17v-74
+	C1216.4,826.2,1224,818.6,1233.4,818.6z"/>
+<path class="st13" d="M1220.4,818.6L1220.4,818.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C1216.4,820.4,1218.2,818.6,1220.4,818.6z"/>
+<text transform="matrix(1 0 0 1 1240.4043 861.6208)" class="st0 st1 st10">Count matrix</text>
+<text transform="matrix(1 0 0 1 1240.4043 894.6208)" class="st3 st4 st11">assembled / sample</text>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M418.4,872.6"/>
+<path class="st19" d=""/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M1208.4,872.6"/>
+<path class="st16" d="M48.4,954.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C31.4,962.2,39,954.6,48.4,954.6z"/>
+<path class="st17" d="M35.4,954.6L35.4,954.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C31.4,956.4,33.2,954.6,35.4,954.6z"/>
+<text transform="matrix(1 0 0 1 39.4043 997.9448)" class="st0 st1 st10">Merged FLAIR (optional)</text>
+<text transform="matrix(1 0 0 1 55.4043 1030.6208)" class="st3 st4 st11">Unfiltered isoforms</text>
+<path class="st18" d="M443.4,954.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C426.4,962.2,434,954.6,443.4,954.6z"/>
+<path class="st9" d="M430.4,954.6L430.4,954.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C426.4,956.4,428.2,954.6,430.4,954.6z"/>
+<text transform="matrix(1 0 0 1 450.4043 997.6208)" class="st0 st1 st10">minimap2 + samtools</text>
+<text transform="matrix(1 0 0 1 450.4043 1030.6208)" class="st3 st4 st11">Transcriptome BAM</text>
+<path class="st18" d="M838.4,954.6h266c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-266c-9.4,0-17-7.6-17-17v-74
+	C821.4,962.2,829,954.6,838.4,954.6z"/>
+<path class="st13" d="M825.4,954.6L825.4,954.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C821.4,956.4,823.2,954.6,825.4,954.6z"/>
+<text transform="matrix(1 0 0 1 845.4042 997.6208)" class="st0 st1 st10">quant_tr.py</text>
+<text transform="matrix(1 0 0 1 845.4042 1030.6208)" class="st3 st4 st11">Pyhton script</text>
+<path class="st12" d="M1233.4,954.6h261c9.4,0,17,7.6,17,17v74c0,9.4-7.6,17-17,17h-261c-9.4,0-17-7.6-17-17v-74
+	C1216.4,962.2,1224,954.6,1233.4,954.6z"/>
+<path class="st13" d="M1220.4,954.6L1220.4,954.6c2.2,0,4,1.8,4,4v100c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-100
+	C1216.4,956.4,1218.2,954.6,1220.4,954.6z"/>
+<text transform="matrix(1 0 0 1 1240.4043 997.6208)" class="st0 st1 st10">Count matrix</text>
+<text transform="matrix(1 0 0 1 1240.4043 1030.6208)" class="st3 st4 st11">flair_all / sample</text>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M418.4,1008.6"/>
+<path class="st19" d=""/>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M1208.4,1008.6"/>
+<text transform="matrix(1 0 0 1 31.4043 1125.6208)" class="st3 st1 st6 st7">OPTIONAL VISUALIZATION — INDEPENDENT OF R</text>
+<path class="st14" d="M48.4,1146.6h626c9.4,0,17,7.6,17,17v76c0,9.4-7.6,17-17,17h-626c-9.4,0-17-7.6-17-17v-76
+	C31.4,1154.2,39,1146.6,48.4,1146.6z"/>
+<path class="st15" d="M35.4,1146.6L35.4,1146.6c2.2,0,4,1.8,4,4v102c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-102
+	C31.4,1148.4,33.2,1146.6,35.4,1146.6z"/>
+<text transform="matrix(1 0 0 1 55.4043 1189.6208)" class="st0 st1 st10">Upstream BAM + filtered GTF</text>
+<text transform="matrix(1 0 0 1 55.4043 1222.6208)" class="st3 st4 st11">Genome reads; transcript BAM for transcript mode</text>
+<path class="st19" d=""/>
+<path marker-end="url(#arrow)" class="st3" d="M807.4,1201.6"/>
+<path class="st12" d="M838.4,1146.6h656c9.4,0,17,7.6,17,17v76c0,9.4-7.6,17-17,17h-656c-9.4,0-17-7.6-17-17v-76
+	C821.4,1154.2,829,1146.6,838.4,1146.6z"/>
+<path class="st13" d="M825.4,1146.6L825.4,1146.6c2.2,0,4,1.8,4,4v102c0,2.2-1.8,4-4,4l0,0c-2.2,0-4-1.8-4-4v-102
+	C821.4,1148.4,823.2,1146.6,825.4,1146.6z"/>
+<text transform="matrix(1 0 0 1 845.4042 1189.6208)" class="st0 st1 st10">Sashimi coverage + splice junctions</text>
+<text transform="matrix(1 0 0 1 845.4042 1222.6208)" class="st3 st4 st11">Sample groups; SVG / PDF / PNG</text>
+<line class="st22" x1="1255.4" y1="415.4" x2="1208.4" y2="415.4"/>
+<g>
+	<path class="st23" d="M171.4,354.6c0-77.3,0-77.3,0-77.3"/>
+	<path class="st3" d="M181.4,334.6l-10,20l-10-20H181.4z"/>
+</g>
+<g>
+	<path class="st23" d="M1386.9,354.6c0-77.3,0-77.3,0-77.3"/>
+	<path class="st3" d="M1396.9,334.6l-10,20l-10-20H1396.9z"/>
+</g>
+<path class="st3" d="M1237.4,404.6l20,10l-20,10V404.6z"/>
+<g>
+	<line class="st22" x1="945.6" y1="415.4" x2="898.6" y2="415.4"/>
+	<path class="st3" d="M927.6,405.4l20,10l-20,10V405.4z"/>
+</g>
+<g>
+	<line class="st22" x1="406.9" y1="876.4" x2="359.9" y2="876.4"/>
+	<path class="st3" d="M388.9,866.4l20,10l-20,10V866.4z"/>
+</g>
+<g>
+	<line class="st22" x1="406.9" y1="738" x2="359.9" y2="738"/>
+	<path class="st3" d="M388.9,728l20,10l-20,10V728z"/>
+</g>
+<g>
+	<line class="st22" x1="638.6" y1="415.4" x2="591.6" y2="415.4"/>
+	<path class="st3" d="M620.6,405.4l20,10l-20,10V405.4z"/>
+</g>
+<g>
+	<line class="st22" x1="323.4" y1="415.4" x2="276.4" y2="415.4"/>
+	<path class="st3" d="M305.4,405.4l20,10l-20,10V405.4z"/>
+</g>
+<g>
+	<line class="st22" x1="1190.2" y1="1011.9" x2="1143.2" y2="1011.9"/>
+	<path class="st3" d="M1172.2,1001.9l20,10l-20,10V1001.9z"/>
+</g>
+<g>
+	<line class="st22" x1="1190.2" y1="876.4" x2="1143.2" y2="876.4"/>
+	<path class="st3" d="M1172.2,866.4l20,10l-20,10V866.4z"/>
+</g>
+<g>
+	<line class="st22" x1="1190.2" y1="738" x2="1143.2" y2="738"/>
+	<path class="st3" d="M1172.2,728l20,10l-20,10V728z"/>
+</g>
+<g>
+	<line class="st22" x1="789.1" y1="1011.9" x2="742.1" y2="1011.9"/>
+	<path class="st3" d="M771.1,1001.9l20,10l-20,10V1001.9z"/>
+</g>
+<g>
+	<line class="st22" x1="789.1" y1="876.4" x2="742.1" y2="876.4"/>
+	<path class="st3" d="M771.1,866.4l20,10l-20,10V866.4z"/>
+</g>
+<g>
+	<line class="st22" x1="789.1" y1="738" x2="742.1" y2="738"/>
+	<path class="st3" d="M771.1,728l20,10l-20,10V728z"/>
+</g>
+<g>
+	<line class="st22" x1="406.9" y1="1011.9" x2="359.9" y2="1011.9"/>
+	<path class="st3" d="M388.9,1001.9l20,10l-20,10V1001.9z"/>
+</g>
+<g>
+	<line class="st22" x1="790.8" y1="1204.8" x2="709.3" y2="1204.8"/>
+	<path class="st3" d="M772.8,1194.8l20,10l-20,10V1194.8z"/>
+</g>
 </svg>
